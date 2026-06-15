@@ -101,17 +101,16 @@ const generateGroupMatches = (teams) => {
       const groupOffset = groupChar.charCodeAt(0) - 65; // A=0, B=1, etc.
       const dateNum = 11 + Math.floor(groupOffset / 2) + p.dateOffset;
 
-      const isSpainVsCapeVerde = home.id === 'esp' && away.id === 'cpv';
       matches.push({
         id: matchId++,
         group: groupChar,
         home,
         away,
-        date: isSpainVsCapeVerde ? '15 Jun' : `${dateNum} Jun`,
-        time: isSpainVsCapeVerde ? '12:00' : p.time,
+        date: `${dateNum} Jun`,
+        time: p.time,
         stadium: p.stadium,
         city: p.city,
-        state: isSpainVsCapeVerde ? 'En Vivo' : 'Próximo',
+        state: 'Próximo',
       });
     });
   });
@@ -155,18 +154,17 @@ export default function App() {
             const timeStr = m.time ? m.time.split(' ')[0] : '18:00';
             const matchId = idx + 1;
             
-            const isSpainVsCapeVerde = homeTeam.id === 'esp' && awayTeam.id === 'cpv';
             parsedMatches.push({
               id: matchId,
               group: homeTeam.group,
               home: homeTeam,
               away: awayTeam,
-              date: isSpainVsCapeVerde ? '15 Jun' : dateStr,
-              time: isSpainVsCapeVerde ? '12:00' : timeStr,
+              date: dateStr,
+              time: timeStr,
               stadium: m.stadium || 'Estadio del Mundial',
               city: m.city || 'Ciudad sede',
-              state: isSpainVsCapeVerde ? 'En Vivo' : (hasRealScore ? 'Finalizado' : 'Próximo'),
-              realScore: isSpainVsCapeVerde ? { home: '2', away: '1' } : realScore
+              state: hasRealScore ? 'Finalizado' : 'Próximo',
+              realScore
             });
             
             if (hasRealScore) {

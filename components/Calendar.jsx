@@ -9,7 +9,7 @@ export default function Calendar({ matches = [], predictions = {}, onPredictChan
   const [searchQuery, setSearchQuery] = useState('');
 
   const groups = ['TODOS', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
-  const statuses = ['TODOS', 'PRÓXIMO', 'EN VIVO', 'FINALIZADO'];
+  const statuses = ['TODOS', 'PRÓXIMO', 'FINALIZADO'];
 
   // Filter matches based on group, status and search query
   const filteredMatches = matches.filter((match) => {
